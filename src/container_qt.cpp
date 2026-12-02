@@ -58,7 +58,8 @@ void container_qt::setCSS( const QString& master_css, const QString& user_css )
 
 void container_qt::setHtml( const QString& html, const QUrl& source_url )
 {
-
+  // reset search to prevent invalid highlights on new page
+  findText( "" );
   if ( !html.isEmpty() )
   {
     if ( !source_url.isEmpty() && !source_url.isValid() )
