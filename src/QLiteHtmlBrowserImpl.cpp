@@ -782,15 +782,15 @@ void QLiteHtmlBrowserImpl::updateImageView()
   mImageScroll->verticalScrollBar()->setValue( 0 );
   if ( imageFitsViewport( displayNaturalSize ) )
   {
-    mImageScroll->unsetCursor();
+    mImageLabel->unsetCursor();
   }
   else if ( mImageFitToView )
   {
-    mImageScroll->setCursor( CursorUtils::createZoomInCursor() );
+    mImageLabel->setCursor( CursorUtils::createZoomInCursor() );
   }
   else
   {
-    mImageScroll->setCursor( CursorUtils::createZoomOutCursor() );
+    mImageLabel->setCursor( CursorUtils::createZoomOutCursor() );
   }
 }
 
@@ -1257,9 +1257,9 @@ void QLiteHtmlBrowserImpl::showHtmlView()
   {
     mViewStack->setCurrentWidget( mContainer );
   }
-  if ( mImageScroll )
+  if ( mImageLabel )
   {
-    mImageScroll->unsetCursor();
+    mImageLabel->unsetCursor();
   }
 }
 
