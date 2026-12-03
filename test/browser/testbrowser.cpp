@@ -11,6 +11,7 @@
 #include <QtCore/QDebug>
 #include <QtWidgets/QStyle>
 #include <QtWidgets/QStatusBar>
+#include <QtGui/QShortcut>
 
 #include <cmath>
 
@@ -83,16 +84,28 @@ TestBrowser::TestBrowser()
              }
            } );
 
+  auto* shortcut = new QShortcut( QKeySequence::StandardKey::Find, this );
+  connect( shortcut, &QShortcut::activated, mFindText,
+           [this]()
+           {
+             if ( mFindText )
+             {
+               mFindText->selectAll();
+               mFindText->setFocus();
+             }
+           } );
+
   // Vorheriges mit Standard-Icon (Pfeil nach oben)
   mPreviousFindMatch = new QAction( style()->standardIcon( QStyle::SP_ArrowUp ), "Vorheriges", this );
-  connect( mPreviousFindMatch, &QAction::triggered, this, [this]() { previousFindMatch(); } );
   mPreviousFindMatch->setEnabled( false );
+  mPreviousFindMatch->setShortcut( QKeySequence::StandardKey::FindPrevious );
+  connect( mPreviousFindMatch, &QAction::triggered, this, [this]() { previousFindMatch(); } );
   mToolBar.addAction( mPreviousFindMatch );
 
   mNextFindMatch = new QAction( style()->standardIcon( QStyle::SP_ArrowDown ), "Nächstes", this );
   mNextFindMatch->setEnabled( false );
+  mNextFindMatch->setShortcut( QKeySequence::StandardKey::FindNext );
   connect( mNextFindMatch, &QAction::triggered, this, [this]() { nextFindMatch(); } );
-
   mToolBar.addAction( mNextFindMatch );
 
   setMenuBar( &mMenu );
