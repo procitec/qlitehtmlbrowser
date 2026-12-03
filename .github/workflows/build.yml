@@ -107,7 +107,7 @@ jobs:
       # ========== CMake Configure ==========
       - name: Configure CMake (Linux)
         if: runner.os == 'Linux'
-        run: cmake -B build -GNinja -DCMAKE_BUILD_TYPE=Release
+        run: cmake -B build -GNinja -DCMAKE_BUILD_TYPE=Release -DLITEHTML_BUILD_TESTING=OFF
 
       - name: Configure CMake (Windows)
         if: runner.os == 'Windows'
@@ -116,7 +116,8 @@ jobs:
             -GNinja `
             -DCMAKE_BUILD_TYPE=Release `
             -DCMAKE_C_COMPILER=cl `
-            -DCMAKE_CXX_COMPILER=cl
+            -DCMAKE_CXX_COMPILER=cl `
+            -DLITEHTML_BUILD_TESTING=OFF
 
       # ========== Build ==========
       - name: Build
