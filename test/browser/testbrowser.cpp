@@ -11,7 +11,7 @@
 #include <QtCore/QDebug>
 #include <QtWidgets/QStyle>
 #include <QtWidgets/QStatusBar>
-#include <QtGui/QShortcut>
+#include <QShortcut>
 
 #include <cmath>
 
