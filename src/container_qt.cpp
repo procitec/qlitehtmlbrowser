@@ -1048,7 +1048,7 @@ void container_qt::mouseReleaseEvent( QMouseEvent* e )
 
         if ( !m_currentSelection.isEmpty() )
         {
-          qDebug() << "selection got selected text with " << selectedText().count() << "fragments";
+          qDebug() << "selection got selected text with " << selectedText().size() << "fragments";
           qDebug() << "\n=== Selektierter Text ===";
           qDebug() << selectedText();
           qDebug() << "================================\n";
